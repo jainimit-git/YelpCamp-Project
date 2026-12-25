@@ -4,6 +4,7 @@ const path = require('path');
 const moongose = require('mongoose');
 const methodOverride = require('method-override');
 const Campground = require('./models/campground');
+const ejsMate = require('ejs-mate');
 
 moongose.connect('mongodb://localhost:27017/yelp-camp')
 
@@ -18,6 +19,7 @@ app.set('views', path.join(__dirname, 'views'));
 app.use(express.urlencoded({ extended: true }));
 app.use(express.json());
 app.use(methodOverride('_method'));
+app.engine('ejs',ejsMate);
 
 app.get('/makecampground', async (req, res) => {
     const camp = new Campground({
@@ -41,6 +43,11 @@ app.get('/campgrounds', async (req, res) => {
 
 app.get('/campgrounds/new', (req, res) => {
     res.render('campgrounds/new');
+})
+
+app.delete('/campgrounds/:id',async(req,res)=>{
+   await Campground.findByIdAndDelete(req.params.id);
+   res.redirect('/campgrounds');
 })
 
 app.post('/campgrounds', async (req, res) => {
