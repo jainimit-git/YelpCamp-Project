@@ -28,7 +28,8 @@ const seedDb = async ()=>{
         const camp = new Campground({
             location: `${cities[random1000].city}, ${cities[random1000].state}`,
             title: `${sample(descriptors)} ${sample(places)}`,
-            image: `https://picsum.photos/400?random=${Math.random()}`
+            image: `https://picsum.photos/400?random=${Math.random()}`,
+            description : 'hello ${i} world'
         })
         await camp.save();
     }
