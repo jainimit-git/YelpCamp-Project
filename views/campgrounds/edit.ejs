@@ -1,6 +1,5 @@
 <% layout('layouts/boilerplate') %>
-    <form action="/campgrounds/<%= campground._id %>?_method=PUT" method = "POST">
-    <div>
+    <!-- <div>
         <label for = "title">Title</label>
         <input type="text" id="title" name="campground[title]">
     </div>
@@ -16,4 +15,38 @@
         <button>Delete Campground</button>
     </form>
 
-    <a href ="/campgrounds/<%= campground._id %>">View Campground</a>
+    <a href ="/campgrounds/<%= campground._id %>">View Campground</a> -->
+
+     <div class="row">
+        <h1 class="text-center mt-auto">
+            Edit  Campground
+        </h1>
+        <div class=col-6 offset-3>
+            <form action="/campgrounds/<%= campground._id %>?_method=PUT" method = "POST"></form>
+                <div>
+                    <label class="form-label" for="title">Title</label>
+                    <input class="form-control" type="text" id="title" name="campground[title]">
+                </div>
+                <div>
+                    <label class="form-label" for="location">Location</label>
+                    <input class="form-control" type="text" id="location" name="campground[location]">
+                </div>
+                <div >
+                    <label class="form-label" for="image">Image Url</label>
+                    <input class="form-control" type="text" id="image" name="campground[image]">
+                </div>
+                <div >
+                    <label class="form-label" for="price">Price</label>
+                    <span class="input-group-text">$</span>
+                    <input type="text" class="form-control" aria-label="Amount (to the nearest dollar)">
+                </div>
+                <div>
+                    <label class="form-label" for="description">Description</label>
+                    <input class="form-control" type="text" id="description" name="campground[description]">
+                </div>
+
+                <button class="btn-success mb-4 mt-3" type="submit">Update Campground</button>
+            </form>
+
+        </div>
+    </div>
