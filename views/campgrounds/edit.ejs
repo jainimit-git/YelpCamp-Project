@@ -22,10 +22,13 @@
             Edit  Campground
         </h1>
         <div class=col-6 offset-3>
-            <form action="/campgrounds/<%= campground._id %>?_method=PUT" method = "POST"></form>
+            <form action="/campgrounds/<%= campground._id %>?_method=PUT" method = "POST" novalidate class="needs-validation"></form>
                 <div>
                     <label class="form-label" for="title">Title</label>
-                    <input class="form-control" type="text" id="title" name="campground[title]">
+                    <input class="form-control" type="text" id="title" name="campground[title]" value="<%= campground.title %>" required>
+                    <div class="valid-feedback">
+                        Looks good!
+                    </div>      
                 </div>
                 <div>
                     <label class="form-label" for="location">Location</label>
@@ -50,3 +53,25 @@
 
         </div>
     </div>
+
+    <script>
+        (function () {
+            'use strict'
+
+            // Fetch all the forms we want to apply custom Bootstrap validation styles to
+            var forms = document.querySelectorAll('.needs-validation')
+
+            // Loop over them and prevent submission
+            Array.prototype.slice.call(forms)
+                .forEach(function (form) {
+                    form.addEventListener('submit', function (event) {
+                        if (!form.checkValidity()) {
+                            event.preventDefault()
+                            event.stopPropagation()
+                        }
+
+                        form.classList.add('was-validated')
+                    }, false)
+                })
+        })()
+    </script>
